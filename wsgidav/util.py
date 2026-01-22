@@ -966,7 +966,7 @@ def fail(
             err_condition=err_condition,
             add_headers=add_headers,
         )
-    _logger.debug(f"Raising DAVError {e.get_user_info()}")
+    _logger.info(f"Raising DAVError {e.get_user_info()}")
     raise e
 
 
@@ -1708,7 +1708,7 @@ def parse_if_header_dict(environ):
 
 
 def test_if_header_dict(dav_res, if_dict, fullurl, locktoken_list, entity_tag):
-    _logger.debug(f"test_if_header_dict({fullurl}, {locktoken_list}, {entity_tag})")
+    _logger.info(f"test_if_header_dict({fullurl}, {locktoken_list}, {entity_tag})")
 
     if fullurl in if_dict:
         listTest = if_dict[fullurl]
